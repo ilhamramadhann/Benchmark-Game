@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sistem Pakar Performa Game</title>
+<meta name="claude:search" content="Sistem pakar berbahasa Indonesia untuk mendiagnosis performa game. Pengguna menggeser nilai CPU, GPU, RAM, dan suhu, lalu melihat skor FPS, diagnosis, jejak forward chaining, dan riwayat. Bertema dasbor benchmark.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<header><h1>Bedah performa game kamu</h1><p>Masukkan data benchmark, temukan penyebab game lambat.</p></header>
+<div class="kolom">
+<form id="f" class="panel">
+<div class="contoh">Coba contoh: <button type="button" data-c="30,60,50,98,70,88">GPU kewalahan</button><button type="button" data-c="35,60,96,45,65,72">CPU kewalahan</button><button type="button" data-c="75,60,45,65,55,66">Normal</button></div>
+<div class="dua"><label>FPS rata-rata<input type="number" id="fps" min="0" max="1000" value="30" required></label><label>FPS target<input type="number" id="target" min="1" max="1000" value="60" required></label></div>
+<div id="geser"></div>
+<label class="cek"><input type="checkbox" id="stutter"> Sering stutter</label>
+<label class="cek"><input type="checkbox" id="turun"> FPS turun setelah beberapa menit</label>
+<label class="cek"><input type="checkbox" id="loading"> Loading lama</label>
+<label class="cek"><input type="checkbox" id="hdd"> Game dipasang di HDD</label>
+<button class="utama">Diagnosis performa</button>
+</form>
+<section class="panel" aria-live="polite">
+<div id="skor" style="--n:0"><b id="angka">–</b></div>
+<p id="status">Isi data lalu tekan tombol diagnosis.</p>
+<div id="hasil"></div>
+</section>
+</div>
+<section class="panel"><h2>Riwayat pengujian</h2><ul id="riwayat"></ul><button type="button" id="hapus">Hapus riwayat</button></section>
+<details class="panel"><summary>Basis pengetahuan</summary><ol id="aturan"></ol><p>Ambang batas adalah nilai awal dan perlu divalidasi pakar atau literatur.</p></details>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
